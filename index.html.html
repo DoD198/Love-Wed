@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เธอรักเค้าไหม? 💖</title>
+    <!-- นำเข้าฟอนต์น่ารักๆ จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS: การออกแบบและธีม (Design & Theme)
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mali', cursive; /* ใช้ฟอนต์น่ารักๆ */
+            background: linear-gradient(135deg, #ffe6e6 0%, #fff0f5 100%); /* พื้นหลังสีพาสเทลชมพู */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* ซ่อนสิ่งที่ล้นจอ (สำหรับเอฟเฟกต์หัวใจ) */
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            max-width: 90%;
+            width: 450px;
+            z-index: 10;
+        }
+
+        /* ส่วนของรูปภาพ GIF */
+        .gif-container {
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* ข้อความหลัก */
+        h1 {
+            color: #ff6b81;
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* ปุ่มกด */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* ระยะห่างระหว่างปุ่ม */
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Mali', cursive;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* ทำให้เวลาขยาย/หดดูนุ่มนวล */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #yes-btn {
+            background-color: #ffb6c1;
+            color: #fff;
+        }
+
+        #yes-btn:hover {
+            background-color: #ff9eac;
+            transform: scale(1.05);
+        }
+
+        #no-btn {
+            background-color: #f1f2f6;
+            color: #747d8c;
+        }
+
+        #no-btn:hover {
+            background-color: #dfe4ea;
+        }
+
+        /* เอฟเฟกต์หัวใจลอย */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 4s ease-in forwards;
+            z-index: 5;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.9;
+                transform: scale(1.2) rotate(15deg);
+            }
+            100% {
+                transform: translateY(-100vh) scale(1) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- รูปภาพตัวการ์ตูน -->
+        <div class="gif-container">
+            <!-- ใส่ URL ของ GIF น่ารักๆ ตรง src -->
+            <img id="main-gif" src="https://media.tenor.com/w40R0pIio7AAAAAi/tkthao219-bubududu.gif" alt="Cute Bear Asking">
+        </div>
+
+        <!-- ข้อความคำถาม -->
+        <h1 id="question-text">เธอรักเค้าไหม? 💖</h1>
+
+        <!-- กลุ่มปุ่มกด -->
+        <div class="buttons" id="btn-group">
+            <button id="yes-btn">รัก!</button>
+            <button id="no-btn">ไม่</button>
+        </div>
+    </div>
+
+    <!-- =========================================
+         JavaScript: ลูกเล่นและ Logic
+         ========================================= -->
+    <script>
+        // ดึง Element ต่างๆ มาไว้ในตัวแปร
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const mainGif = document.getElementById('main-gif');
+        const questionText = document.getElementById('question-text');
+        const btnGroup = document.getElementById('btn-group');
+
+        // ข้อความเปลี่ยนไปเรื่อยๆ เมื่อกดปุ่ม "ไม่" (โบนัสความน่ารัก)
+        const noButtonTexts = [
+            "ไม่",
+            "แน่ใจเหรอ?",
+            "คิดดีๆ น้าา",
+            "ให้โอกาสตอบใหม่!",
+            "ใจร้ายยย 😢",
+            "กดรักเถอะนะ นะๆๆ",
+            "ไม่ยอมมมม!"
+        ];
+
+        let clickCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+
+        // ฟังก์ชันเมื่อกดปุ่ม "ไม่"
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            
+            // ขยายปุ่ม "รัก"
+            yesScale += 0.4; // เพิ่มขนาดขึ้นทีละ 40%
+            yesBtn.style.transform = `scale(${yesScale})`;
+            yesBtn.style.fontSize = `${20 + (clickCount * 2)}px`; // เพิ่มขนาดฟอนต์ด้วย
+
+            // หดปุ่ม "ไม่"
+            noScale -= 0.15; // ลดขนาดลง
+            if (noScale <= 0) {
+                noBtn.style.display = 'none'; // ซ่อนปุ่มเมื่อขนาดเล็กเกินไป
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+                // เปลี่ยนข้อความปุ่ม "ไม่" ให้น่ารักขึ้น
+                const nextTextIndex = Math.min(clickCount, noButtonTexts.length - 1);
+                noBtn.innerText = noButtonTexts[nextTextIndex];
+            }
+        });
+
+        // ฟังก์ชันเมื่อกดปุ่ม "รัก"
+        yesBtn.addEventListener('click', () => {
+            // เปลี่ยนข้อความ
+            questionText.innerHTML = "รักเหมือนกันนน 💖✨<br><span style='font-size: 18px; color: #ff9eac;'>ดีใจที่สุดเลยย!</span>";
+            
+            // เปลี่ยนรูป GIF เป็นรูปกระโดดกอด/ดีใจ
+            mainGif.src = "https://media.tenor.com/aKFaZA98yk0AAAAi/milk-and-mocha-hug.gif";
+            
+            // ซ่อนปุ่มทั้งหมด
+            btnGroup.style.display = 'none';
+
+            // เริ่มแสดงเอฟเฟกต์หัวใจลอย
+            startFloatingHearts();
+        });
+
+        // ฟังก์ชันสร้างเอฟเฟกต์หัวใจลอยขึ้นมา
+        function startFloatingHearts() {
+            // สร้างหัวใจรัวๆ ในช่วงเวลาหนึ่ง
+            const heartInterval = setInterval(() => {
+                createHeart();
+            }, 300); // สร้างทุกๆ 0.3 วินาที
+
+            // หยุดสร้างหัวใจหลังจาก 10 วินาที (ป้องกันเครื่องค้าง)
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 10000);
+        }
+
+        // ฟังก์ชันสร้างหัวใจ 1 ดวง
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // สุ่มอีโมจิหัวใจสีต่างๆ
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💘'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // สุ่มตำแหน่งแนวนอน
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // สุ่มระยะเวลาลอยตัวให้ช้า-เร็วไม่เท่ากัน (3-6 วินาที)
+            const fallDuration = Math.random() * 3 + 3;
+            heart.style.animationDuration = `${fallDuration}s`;
+            
+            // นำหัวใจใส่ลงในหน้าเว็บ
+            document.body.appendChild(heart);
+
+            // ลบหัวใจทิ้งเมื่อลอยสุดจอแล้วเพื่อประหยัดทรัพยากร
+            setTimeout(() => {
+                heart.remove();
+            }, fallDuration * 1000);
+        }
+    </script>
+</body>
+</html>
