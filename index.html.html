@@ -131,11 +131,11 @@
         <!-- รูปภาพตัวการ์ตูน -->
         <div class="gif-container">
             <!-- ใส่ URL ของ GIF น่ารักๆ ตรง src -->
-            <img id="main-gif" src="https://media.tenor.com/w40R0pIio7AAAAAi/tkthao219-bubududu.gif" alt="Cute Bear Asking">
+            <img id="main-gif" src="https://tenor.com/view/please-gif-6115078344733356394" alt="Cute Bear Asking">
         </div>
 
         <!-- ข้อความคำถาม -->
-        <h1 id="question-text">เธอรักเค้าไหม? 💖</h1>
+        <h1 id="question-text">เธอรักเค้ามั้ย? 💖</h1>
 
         <!-- กลุ่มปุ่มกด -->
         <div class="buttons" id="btn-group">
@@ -164,6 +164,14 @@
             "ใจร้ายยย 😢",
             "กดรักเถอะนะ นะๆๆ",
             "ไม่ยอมมมม!"
+        ];
+
+        // 📍 เพิ่มจุดที่ 1: เตรียมรายการลิงก์รูปภาพ GIF ตอนกดไม่
+        const noGifs = [
+            "https://media.tenor.com/yhMZIW9G7BkAAAAi/peachcat-cat.gif", // กดครั้งที่ 1
+            "https://media.tenor.com/ikTQ-pi_GyMAAAAi/cat-cry-kitten-cry.gif",  // กดครั้งที่ 2
+            "https://media1.tenor.com/m/u8M7kk5ZXmwAAAAC/banana-cat-crying.gif",     // กดครั้งที่ 3
+            "https://media.tenor.com/3HE1TE3dn6EAAAAM/cute-adorable.gif"       // กดครั้งที่ 4 เป็นต้นไป
         ];
 
         let clickCount = 0;
@@ -197,7 +205,7 @@
             questionText.innerHTML = "รักเหมือนกันนน 💖✨<br><span style='font-size: 18px; color: #ff9eac;'>ดีใจที่สุดเลยย!</span>";
             
             // เปลี่ยนรูป GIF เป็นรูปกระโดดกอด/ดีใจ
-            mainGif.src = "https://media.tenor.com/aKFaZA98yk0AAAAi/milk-and-mocha-hug.gif";
+            mainGif.src = "https://media.tenor.com/Ex1pkci_-v8AAAAi/white-cute-cat-hearts.gif";
             
             // ซ่อนปุ่มทั้งหมด
             btnGroup.style.display = 'none';
