@@ -182,6 +182,8 @@
         noBtn.addEventListener('click', () => {
             clickCount++;
             
+            const gifIndex = Math.min(clickCount - 1, noGifs.length - 1);
+            mainGif.src = noGifs[gifIndex];
             // ขยายปุ่ม "รัก"
             yesScale += 0.4; // เพิ่มขนาดขึ้นทีละ 40%
             yesBtn.style.transform = `scale(${yesScale})`;
