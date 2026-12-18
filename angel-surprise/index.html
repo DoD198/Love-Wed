@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#140d22" />
+    <title>For You, My Angel ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <main class="page-shell">
+      <section class="intro" id="intro">
+        <div class="eyebrow">a little surprise for you</div>
+        <h1>ถึงคนพิเศษของฉัน</h1>
+        <p class="intro-copy">มีบางอย่างที่อยากให้คุณดูจนจบ<br />กดปุ่มด้านล่างเมื่อพร้อมนะ</p>
+        <button class="primary-button" id="startButton">เปิดเซอร์ไพรส์ <span>✦</span></button>
+        <p class="hint">แนะนำให้เปิดเสียง และชมแบบเต็มหน้าจอ</p>
+      </section>
+
+      <section class="surprise hidden" id="surprise" aria-live="polite">
+        <div class="video-frame">
+          <video id="surpriseVideo" playsinline preload="metadata" poster="poster.svg">
+            <source src="tulip_bouquet.mp4" type="video/mp4" />
+            เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ
+          </video>
+          <div class="video-glow"></div>
+        </div>
+        <div class="controls">
+          <button class="icon-button" id="playButton" aria-label="เล่นวิดีโอ">▶</button>
+          <div class="track-info">
+            <span class="track-label">เพลงของเรา</span>
+            <strong>Angel · Hook</strong>
+          </div>
+          <button class="icon-button" id="muteButton" aria-label="เปิดเสียง">🔊</button>
+        </div>
+        <p class="after-message" id="afterMessage">ขอบคุณที่เข้ามาดูนะ ♡</p>
+        <label class="audio-upload" for="audioFile">ทดสอบไฟล์เพลงของคุณบนหน้านี้</label>
+        <input id="audioFile" type="file" accept="audio/*" />
+        <p class="audio-note">ก่อน Deploy ให้ใส่ไฟล์เสียงที่คุณมีสิทธิ์ใช้งานไว้ที่ <code>public/audio/angel-hook.mp3</code></p>
+      </section>
+    </main>
+    <audio id="backgroundAudio" loop preload="metadata"></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
